@@ -1,1 +1,135 @@
 
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flood Rescue Mission</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(180deg,#173c60,#2586ae,#06385f);
+}
+
+.game {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 18px;
+}
+
+.content { max-width: 900px; }
+
+.eyebrow {
+  color: #ffe47a;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+h1 {
+  font-size: clamp(42px,8vw,78px);
+  line-height: 1.05;
+  color: #ffe47a;
+  text-shadow: 4px 5px #9a4e1c;
+}
+
+.subtitle { font-size: 22px; font-weight: bold; }
+
+.village { font-size: 70px; margin: 20px; }
+
+.boats {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 25px;
+}
+
+.boat {
+  font-size: 40px;
+  padding: 12px;
+  background: #ffffff22;
+  border: 2px solid #ffffff55;
+  border-radius: 18px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.start {
+  background: #ffb52e;
+  color: #53300b;
+  border: none;
+  border-radius: 50px;
+  padding: 17px 42px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 7px #a75c12;
+}
+
+#next { display: none; }
+
+#next h2 { color: #ffe47a; }
+</style>
+</head>
+
+<body>
+<main class="game">
+<div class="content">
+
+<div class="eyebrow">KKQ TINGKATAN 1 PRESENTS</div>
+
+<h1>FLOOD RESCUE<br>MISSION</h1>
+
+<div class="subtitle">🌊 THE ULTIMATE RESCUER 🌊</div>
+
+<div class="village">🏠 🌧️ 🏡 🌧️ 🏠</div>
+
+<p>
+Banjir sedang melanda kampung!<br>
+Lima orang penyelamat diperlukan untuk menyelamatkan penduduk.
+</p>
+
+<div class="boats">
+<div class="boat">🚤</div>
+<div class="boat">🚤</div>
+<div class="boat">🚤</div>
+<div class="boat">🚤</div>
+<div class="boat">🚤</div>
+</div>
+
+<h2>Adakah kamu bersedia?</h2>
+
+<button class="start" onclick="startMission()">
+START MISSION 🚨
+</button>
+
+<div id="next">
+<h2>🚨 MISSION STARTED!</h2>
+<p>Selamat datang, para penyelamat!</p>
+<p>Bersedia untuk cabaran Nun Sakinah dan Tanwin.</p>
+</div>
+
+<p>LEARN TAJWID • SAVE LIVES • WIN THE MISSION</p>
+
+</div>
+</main>
+
+<script>
+function startMission() {
+  document.getElementById("next").style.display = "block";
+}
+</script>
+</body>
+</html>
+
