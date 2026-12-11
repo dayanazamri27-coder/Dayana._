@@ -5,131 +5,715 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flood Rescue Mission</title>
+
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
   font-family: Arial, sans-serif;
   color: white;
-  background: linear-gradient(180deg,#173c60,#2586ae,#06385f);
+  background: linear-gradient(160deg,#123c65,#1684a8,#064365);
+  min-height: 100vh;
 }
 
-.game {
+button { cursor: pointer; font-family: inherit; }
+
+.screen {
   min-height: 100vh;
+  padding: 25px 4%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 30px 18px;
 }
 
-.content { max-width: 900px; }
-
-.eyebrow {
-  color: #ffe47a;
-  font-weight: bold;
-  letter-spacing: 4px;
+.panel {
+  width: min(100%,1000px);
+  background: rgba(5,35,67,.82);
+  border: 2px solid #75d7ed;
+  border-radius: 24px;
+  padding: 25px;
+  box-shadow: 0 12px 30px #001b3570;
 }
 
 h1 {
-  font-size: clamp(42px,8vw,78px);
-  line-height: 1.05;
-  color: #ffe47a;
-  text-shadow: 4px 5px #9a4e1c;
+  color: #ffe477;
+  font-size: clamp(36px,6vw,65px);
+  text-shadow: 3px 4px #91501d;
+  margin: 12px 0;
 }
 
-.subtitle { font-size: 22px; font-weight: bold; }
+h2 { color: #ffe477; }
 
-.village { font-size: 70px; margin: 20px; }
+.subtitle {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.village {
+  font-size: clamp(42px,8vw,75px);
+  margin: 15px;
+}
 
 .boats {
   display: flex;
   justify-content: center;
-  gap: 18px;
   flex-wrap: wrap;
-  margin: 25px;
+  gap: 12px;
+  margin: 22px 0;
 }
 
 .boat {
-  font-size: 40px;
   padding: 12px;
-  background: #ffffff22;
+  min-width: 90px;
+  background: #ffffff20;
   border: 2px solid #ffffff55;
-  border-radius: 18px;
-  animation: float 2s infinite ease-in-out;
+  border-radius: 15px;
+  font-size: 35px;
 }
 
-@keyframes float {
-  50% { transform: translateY(-12px); }
-}
-
-.start {
-  background: #ffb52e;
-  color: #53300b;
+.start,.primary {
   border: none;
-  border-radius: 50px;
-  padding: 17px 42px;
-  font-size: 22px;
+  border-radius: 40px;
+  padding: 16px 35px;
+  background: #ffb52e;
+  color: #57300a;
+  font-size: 20px;
   font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 7px #a75c12;
+  box-shadow: 0 6px #a75c12;
 }
 
-#next { display: none; }
+.start:hover,.primary:hover { transform: translateY(-2px); }
 
-#next h2 { color: #ffe47a; }
+.secondary {
+  background: #d9f4ff;
+  color: #12466b;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 22px;
+  font-weight: bold;
+}
+
+.hidden { display: none !important; }
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #bdeeff;
+  font-weight: bold;
+}
+
+.progress {
+  width: 100%;
+  height: 13px;
+  background: #ffffff30;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progressbar {
+  height: 100%;
+  width: 0%;
+  background: #ffe477;
+  transition: width .4s;
+}
+
+.question {
+  font-size: clamp(19px,3vw,27px);
+  line-height: 1.5;
+  font-weight: bold;
+  margin: 22px 0;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  text-align: left;
+}
+
+.option {
+  border: 2px solid #81d9f2;
+  background: #e9f8ff;
+  color: #123b5c;
+  padding: 15px;
+  border-radius: 13px;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.option.correct {
+  background: #b8f4c8;
+  border-color: #39c66a;
+}
+
+.option.wrong {
+  background: #ffd1d1;
+  border-color: #f05d5d;
+}
+
+.players {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.player {
+  background: #ffffff18;
+  border: 2px solid #ffffff40;
+  border-radius: 14px;
+  padding: 10px 5px;
+}
+
+.player .name {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.player .score {
+  color: #ffe477;
+  font-weight: bold;
+  margin-top: 7px;
+}
+
+.answer-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.answer-buttons button {
+  border: none;
+  padding: 9px 2px;
+  border-radius: 8px;
+  background: #e5f5ff;
+  color: #16456a;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.answer-buttons button.selected {
+  background: #ffca54;
+  outline: 3px solid white;
+}
+
+.answer-buttons button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.feedback {
+  background: #ffffff17;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 18px 0;
+  font-size: 18px;
+}
+
+.ranking {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 17px;
+}
+
+.ranking td,.ranking th {
+  padding: 12px 5px;
+  border-bottom: 1px solid #ffffff45;
+}
+
+.winner {
+  font-size: 70px;
+}
+
+@media(max-width:650px) {
+  .players { grid-template-columns: repeat(2,1fr); }
+  .options { grid-template-columns: 1fr; }
+  .panel { padding: 15px; }
+}
+
+@media(min-width:900px) {
+  .screen { padding: 25px 7%; }
+}
 </style>
 </head>
 
 <body>
-<main class="game">
-<div class="content">
 
-<div class="eyebrow">KKQ TINGKATAN 1 PRESENTS</div>
+<!-- HOME -->
+<section id="home" class="screen">
+  <div class="panel">
+    <div style="font-size:18px;color:#bdeeff;font-weight:bold">
+      KKQ TINGKATAN 1 PRESENTS
+    </div>
+    <h1>FLOOD RESCUE<br>MISSION</h1>
+    <div class="subtitle">🌊 THE ULTIMATE RESCUER 🌊</div>
+    <div class="village">🏠 🌧️ 🏡 🌧️ 🏠</div>
+    <p style="font-size:19px">
+      Banjir sedang melanda kampung!<br>
+      Lima orang penyelamat diperlukan untuk menyelamatkan penduduk.
+    </p>
+    <div class="boats">
+      <div class="boat">🚤</div>
+      <div class="boat">🚤</div>
+      <div class="boat">🚤</div>
+      <div class="boat">🚤</div>
+      <div class="boat">🚤</div>
+    </div>
+    <h2>Adakah kamu bersedia?</h2>
+    <button class="start" onclick="showInstructions()">
+      START MISSION 🚨
+    </button>
+    <p style="color:#bdeeff">LEARN TAJWID • SAVE LIVES • WIN THE MISSION</p>
+  </div>
+</section>
 
-<h1>FLOOD RESCUE<br>MISSION</h1>
+<!-- INSTRUCTIONS -->
+<section id="instructions" class="screen hidden">
+  <div class="panel">
+    <h1>🚨 MISSION BRIEFING</h1>
+    <h2>Peraturan permainan</h2>
+    <p>1. Terdapat 5 orang pemain.</p>
+    <p>2. Setiap pemain mempunyai kad A, B, C dan D.</p>
+    <p>3. Semua pemain menjawab soalan yang sama.</p>
+    <p>4. Guru memasukkan jawapan setiap pemain pada laptop.</p>
+    <p>5. Jawapan betul memperoleh 10 markah dan bot bergerak ke hadapan.</p>
+    <p>6. Pemain dengan markah tertinggi memenangi misi!</p>
+    <br>
+    <button class="start" onclick="startGame()">LET'S RESCUE! 🚤</button>
+  </div>
+</section>
 
-<div class="subtitle">🌊 THE ULTIMATE RESCUER 🌊</div>
+<!-- GAME -->
+<section id="game" class="screen hidden">
+  <div class="panel">
+    <div class="topline">
+      <span id="sectionName">ARAS MENGINGAT</span>
+      <span id="questionNumber">SOALAN 1 / 20</span>
+    </div>
 
-<div class="village">🏠 🌧️ 🏡 🌧️ 🏠</div>
+    <div class="progress">
+      <div id="progressbar" class="progressbar"></div>
+    </div>
 
-<p>
-Banjir sedang melanda kampung!<br>
-Lima orang penyelamat diperlukan untuk menyelamatkan penduduk.
-</p>
+    <h2 id="levelTitle">🧠 ARAS MENGINGAT</h2>
+    <div id="question" class="question"></div>
+    <div id="options" class="options"></div>
 
-<div class="boats">
-<div class="boat">🚤</div>
-<div class="boat">🚤</div>
-<div class="boat">🚤</div>
-<div class="boat">🚤</div>
-<div class="boat">🚤</div>
-</div>
+    <h2>🚤 PILIHAN JAWAPAN PEMAIN</h2>
+    <p>Pilih jawapan yang ditunjukkan oleh setiap pemain.</p>
 
-<h2>Adakah kamu bersedia?</h2>
+    <div id="players" class="players"></div>
 
-<button class="start" onclick="startMission()">
-START MISSION 🚨
-</button>
+    <button id="checkButton" class="primary" onclick="checkAnswers()">
+      SEMAK JAWAPAN ✓
+    </button>
 
-<div id="next">
-<h2>🚨 MISSION STARTED!</h2>
-<p>Selamat datang, para penyelamat!</p>
-<p>Bersedia untuk cabaran Nun Sakinah dan Tanwin.</p>
-</div>
+    <div id="feedback" class="feedback hidden"></div>
 
-<p>LEARN TAJWID • SAVE LIVES • WIN THE MISSION</p>
+    <button id="nextButton" class="start hidden" onclick="nextQuestion()">
+      SOALAN SETERUSNYA ➜
+    </button>
+  </div>
+</section>
 
-</div>
-</main>
+<!-- RESULTS -->
+<section id="results" class="screen hidden">
+  <div class="panel">
+    <div class="winner">🏆</div>
+    <h1>MISSION COMPLETE!</h1>
+    <h2 id="winnerText">TAHNIAH!</h2>
+    <p>Keputusan akhir misi menyelamat:</p>
+    <table class="ranking">
+      <thead>
+        <tr>
+          <th>Kedudukan</th>
+          <th>Pemain</th>
+          <th>Markah</th>
+        </tr>
+      </thead>
+      <tbody id="rankingBody"></tbody>
+    </table>
+    <h2>🚤 THE RESCUE IS COMPLETE!</h2>
+    <p>Teruskan usaha memperbaiki bacaan tajwid anda.</p>
+    <button class="start" onclick="restartGame()">MAIN SEMULA ↻</button>
+  </div>
+</section>
 
 <script>
-function startMission() {
-  document.getElementById("next").style.display = "block";
+const questions = [
+{
+level:"MENGINGAT",
+q:"Apakah maksud Nun Sakinah dari segi istilah tajwid?",
+o:[
+"Nun yang berbaris di atas",
+"Huruf Nun yang tidak berbaris atau bertanda sukun (mati)",
+"Nun yang dibaca dengan tanda sabdu",
+"Huruf Nun yang bertanda tanwin"
+],a:1
+},
+{
+level:"MENGINGAT",
+q:"Berapakah jumlah huruf bagi hukum Izhar Halqi?",
+o:["4","5","6","15"],a:2
+},
+{
+level:"MENGINGAT",
+q:"Apakah maksud Tanwin dari segi sebutan?",
+o:[
+"Bunyi Nun Sakinah di hujung kata isim apabila dibaca",
+"Bunyi Mim mati di hadapan kalimah",
+"Sabdu pada huruf pertama kalimah",
+"Bacaan dengung 4 harakat"
+],a:0
+},
+{
+level:"MENGINGAT",
+q:"Manakah antara berikut merupakan huruf bagi hukum Iqlab?",
+o:["ن","ب","م","و"],a:1
+},
+{
+level:"MENGINGAT",
+q:"Nyatakan 4 huruf yang tergolong dalam hukum Idgham Ma'al Ghunnah.",
+o:[
+"ي ، ن ، م ، و",
+"ل ، ر",
+"ء ، هـ ، ع ، ح",
+"ت ، ث ، ج ، د"
+],a:0
+},
+{
+level:"MENGINGAT",
+q:"Berapakah kadar harakat dengung bagi hukum Ikhfa' Haqiqi?",
+o:["1 harakat","2 harakat","4 harakat","6 harakat"],a:1
+},
+{
+level:"MENGINGAT",
+q:"Huruf ( ل ) dan ( ر ) tergolong di bawah hukum tajwid yang mana?",
+o:[
+"Idgham Ma'al Ghunnah",
+"Idgham Bila Ghunnah",
+"Izhar Halqi",
+"Ikhfa' Haqiqi"
+],a:1
+},
+{
+level:"MENGINGAT",
+q:"Apakah istilah tajwid yang membawa maksud 'jelas dan terang'?",
+o:["Idgham","Ikhfa'","Izhar","Iqlab"],a:2
+},
+{
+level:"MENGINGAT",
+q:"Berapakah jumlah keseluruhan huruf bagi hukum Ikhfa' Haqiqi?",
+o:["6","13","14","15"],a:3
+},
+{
+level:"MENGINGAT",
+q:"Apakah maksud 'Iqlab' dari sudut bahasa?",
+o:[
+"Memasukkan sesuatu",
+"Menukarkan atau memindahkan sesuatu",
+"Menyembunyikan",
+"Menjelaskan"
+],a:1
+},
+{
+level:"MEMAHAMI",
+q:"Mengapakah hukum Izhar dinamakan 'Izhar Halqi'?",
+o:[
+"Kerana 6 hurufnya keluar dari makhraj halkum (kerongkong)",
+"Kerana dibaca rapat di bibir mulut",
+"Kerana dibaca dengan dengung yang panjang",
+"Kerana hanya berlaku dalam satu kalimah sahaja"
+],a:0
+},
+{
+level:"MEMAHAMI",
+q:"Apakah perbezaan utama antara Idgham Ma'al Ghunnah dan Idgham Bila Ghunnah dari segi sebutan?",
+o:[
+"Ma'al Ghunnah dibaca berserta dengung, manakala Bila Ghunnah dibaca tanpa dengung",
+"Ma'al Ghunnah dibaca jelas, Bila Ghunnah dibaca sembunyi",
+"Ma'al Ghunnah untuk 2 huruf, Bila Ghunnah untuk 4 huruf",
+"Tiada perbezaan sebutan"
+],a:0
+},
+{
+level:"MEMAHAMI",
+q:"Apakah yang berlaku kepada bunyi Nun Sakinah atau Tanwin apabila bertemu huruf Iqlab (ب)?",
+o:[
+"Dikekalkan bunyi Nun secara jelas",
+"Ditukarkan bunyinya kepada bunyi Mim (م) berserta dengung 2 harakat",
+"Dihenyakkan sebutan tanpa dengung",
+"Disembunyikan sebutan antara Izhar dan Idgham"
+],a:1
+},
+{
+level:"MEMAHAMI",
+q:"Mengapakah kalimah 'الدُّنْيَا' (Ad-Dunya) dibaca secara Izhar Mutlaq dan bukannya Idgham Ma'al Ghunnah?",
+o:[
+"Kerana Nun Sakinah bertemu huruf Ya (ي) di dalam SATU kalimah yang sama",
+"Kerana huruf Ya ialah huruf Izhar",
+"Kerana dibaca di hujung ayat sahaja",
+"Kerana huruf Nun berada di awal perkataan"
+],a:0
+},
+{
+level:"MEMAHAMI",
+q:"Bagaimanakah cara sebutan bagi hukum Ikhfa' Haqiqi?",
+o:[
+"Bunyi Nun Sakinah/Tanwin disembunyikan antara sebutan Izhar dan Idgham berserta dengung 2 harakat",
+"Bunyi Nun dimasukkan sepenuhnya ke dalam huruf selepasnya tanpa dengung",
+"Bunyi Nun ditegaskan dan dijelaskan tanpa dengung",
+"Bunyi Nun ditukar menjadi huruf Wau"
+],a:0
+},
+{
+level:"MEMAHAMI",
+q:"Apakah yang dimaksudkan dengan 'Idgham Naqis'?",
+o:[
+"Idgham yang memasukkan huruf sepenuhnya hingga hilang sifat dengung",
+"Idgham yang masih menyisakan sifat dengung Nun Sakinah/Tanwin (pada huruf ي dan و)",
+"Idgham yang berlaku di makhraj halkum",
+"Idgham yang dibaca panjang 6 harakat"
+],a:1
+},
+{
+level:"MEMAHAMI",
+q:"Apakah sebab utama terjadinya hukum Izhar Halqi apabila Nun Sakinah bertemu huruf Izhar?",
+o:[
+"Jauhnya perbezaan makhraj antara Nun Sakinah dan huruf-huruf halkum",
+"Makhraj Nun dan huruf halkum adalah sama",
+"Kedua-duanya ialah huruf bibir",
+"Supaya bacaan dapat dipercepatkan"
+],a:0
+},
+{
+level:"MEMAHAMI",
+q:"Apakah tanda penulisan Rasm Uthmani bagi Nun Sakinah pada hukum Izhar Halqi?",
+o:[
+"Tanda sukun ( ۡ ) diletakkan jelas di atas huruf Nun",
+"Huruf Nun dibiarkan kosong tanpa tanda sukun",
+"Tanda sabdu diletakkan pada huruf selepas Nun",
+"Tanda mim kecil diletakkan di atas Nun"
+],a:0
+},
+{
+level:"MEMAHAMI",
+q:"Bagaimanakah kedudukan baris Tanwin dalam Rasm Uthmani bagi hukum Ikhfa' Haqiqi dan Idgham?",
+o:[
+"Baris tanwin ditulis secara berselang / tidak selari ( ً ٍ ٌ )",
+"Baris tanwin ditulis selari dan seimbang",
+"Sukun bulat diletakkan di atas tanwin",
+"Tanwin digantikan dengan huruf Alif"
+],a:0
+},
+{
+level:"MEMAHAMI",
+q:"Apakah perbezaan antara Izhar Halqi dan Izhar Mutlaq?",
+o:[
+"Izhar Halqi melibatkan 6 huruf halkum, manakala Izhar Mutlaq berlaku apabila Nun Sakinah bertemu huruf Idgham dalam satu kalimah",
+"Izhar Halqi dibaca dengung, Izhar Mutlaq dibaca terang",
+"Izhar Halqi hanya untuk Tanwin, Izhar Mutlaq untuk Mim",
+"Kedua-duanya adalah hukum yang sama"
+],a:0
+}
+];
+
+const colors = ["#ef6652","#3498db","#35b879","#e5b83d","#a77ce2"];
+const players = [
+{name:"PEMAIN 1",answer:null,score:0,steps:0},
+{name:"PEMAIN 2",answer:null,score:0,steps:0},
+{name:"PEMAIN 3",answer:null,score:0,steps:0},
+{name:"PEMAIN 4",answer:null,score:0,steps:0},
+{name:"PEMAIN 5",answer:null,score:0,steps:0}
+];
+
+let current = 0;
+let checked = false;
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function showInstructions() {
+  showScreen("instructions");
+}
+
+function startGame() {
+  current=0;
+  players.forEach(p=>{
+    p.score=0;
+    p.steps=0;
+    p.answer=null;
+  });
+  showScreen("game");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  checked=false;
+  players.forEach(p=>p.answer=null);
+
+  const q=questions[current];
+  const remembering=current<10;
+
+  document.getElementById("sectionName").textContent =
+    remembering ? "BAHAGIAN 1 • MENGINGAT" : "BAHAGIAN 2 • MEMAHAMI";
+
+  document.getElementById("levelTitle").textContent =
+    remembering ? "🧠 ARAS MENGINGAT" : "💡 ARAS MEMAHAMI";
+
+  document.getElementById("questionNumber").textContent =
+    "SOALAN "+(current+1)+" / "+questions.length;
+
+  document.getElementById("progressbar").style.width =
+    (current/questions.length*100)+"%";
+
+  document.getElementById("question").textContent=q.q;
+
+  document.getElementById("options").innerHTML =
+    q.o.map((option,i)=>`
+      <button class="option" id="option${i}">
+        ${String.fromCharCode(65+i)}. ${option}
+      </button>
+    `).join("");
+
+  document.getElementById("feedback").classList.add("hidden");
+  document.getElementById("nextButton").classList.add("hidden");
+  document.getElementById("checkButton").classList.remove("hidden");
+
+  renderPlayers();
+}
+
+function renderPlayers() {
+  document.getElementById("players").innerHTML =
+    players.map((p,i)=>`
+      <div class="player" style="border-color:${colors[i]}">
+        <div class="name">🚤 ${p.name}</div>
+        <div class="answer-buttons">
+          ${["A","B","C","D"].map((letter,j)=>`
+            <button
+              id="p${i}a${j}"
+              onclick="chooseAnswer(${i},${j})"
+              ${checked?"disabled":""}
+              class="${p.answer===j?"selected":""}">
+              ${letter}
+            </button>
+          `).join("")}
+        </div>
+        <div class="score">${p.score} markah</div>
+        <div>⭐ ${p.steps}/20 petak</div>
+      </div>
+    `).join("");
+}
+
+function chooseAnswer(playerIndex,answerIndex) {
+  if(checked) return;
+  players[playerIndex].answer=answerIndex;
+  renderPlayers();
+}
+
+function checkAnswers() {
+  if(players.some(p=>p.answer===null)) {
+    alert("Sila masukkan jawapan untuk kelima-lima pemain dahulu!");
+    return;
+  }
+
+  checked=true;
+  const q=questions[current];
+  let correctCount=0;
+
+  players.forEach((p,i)=>{
+    const correct=p.answer===q.a;
+    if(correct) {
+      p.score+=10;
+      p.steps++;
+      correctCount++;
+    }
+  });
+
+  q.o.forEach((option,i)=>{
+    const button=document.getElementById("option"+i);
+    if(i===q.a) button.classList.add("correct");
+  });
+
+  players.forEach((p,i)=>{
+    if(p.answer!==q.a) {
+      const chosen=document.getElementById("option"+p.answer);
+      chosen.classList.add("wrong");
+    }
+  });
+
+  renderPlayers();
+
+  const feedback=document.getElementById("feedback");
+  feedback.classList.remove("hidden");
+  feedback.innerHTML=`
+    <strong>${correctCount} daripada 5 pemain menjawab dengan betul!</strong>
+    <br><br>
+    Jawapan yang betul ialah:
+    <strong>${String.fromCharCode(65+q.a)}</strong>
+    <br><br>
+    ${q.o[q.a]}
+    <br><br>
+    ${correctCount===5
+      ?"Hebat! Semua penyelamat berjaya!"
+      :"Teruskan usaha, penyelamat! Jangan berputus asa."}
+  `;
+
+  document.getElementById("checkButton").classList.add("hidden");
+  document.getElementById("nextButton").classList.remove("hidden");
+
+  if(current===questions.length-1) {
+    document.getElementById("nextButton").textContent="LIHAT KEPUTUSAN AKHIR 🏆";
+  } else {
+    document.getElementById("nextButton").textContent="SOALAN SETERUSNYA ➜";
+  }
+}
+
+function nextQuestion() {
+  if(!checked) return;
+
+  current++;
+  if(current>=questions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  showScreen("results");
+
+  const sorted=[...players].sort((a,b)=>b.score-a.score);
+  document.getElementById("winnerText").textContent =
+    sorted[0].score===sorted[1].score
+    ? "TAHNIAH! PEMAIN TERATAS BERKONGSI MARKAH!"
+    : "TAHNIAH "+sorted[0].name+"!";
+
+  document.getElementById("rankingBody").innerHTML =
+    sorted.map((p,i)=>`
+      <tr>
+        <td>${i===0?"🏆":i+1}</td>
+        <td>${p.name}</td>
+        <td><strong>${p.score}/200</strong></td>
+      </tr>
+    `).join("");
+}
+
+function restartGame() {
+  showScreen("home");
 }
 </script>
+
 </body>
 </html>
-
